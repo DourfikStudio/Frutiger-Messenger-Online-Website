@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8eddf0">
+<meta name="description" content="Frutiger Messenger — свежий взгляд на общение.">
+<title>Frutiger Messenger</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#123e56;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(160deg,#8cdeef,#e5fbf7 55%,#8bcba9);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 20%,#ffffffc9,transparent 25%),radial-gradient(ellipse at 85% 30%,#ffffff9c,transparent 20%)}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}.nav{margin:18px auto;padding:12px 16px;border:1px solid #ffffffc9;border-radius:22px;background:#ffffff65;backdrop-filter:blur(18px);display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 35px #126f8c22}
+.brand{font-weight:800;font-size:18px}.logo{display:inline-grid;place-items:center;width:40px;height:40px;margin-right:8px;border-radius:14px;background:linear-gradient(145deg,#fff,#65cfe1);box-shadow:inset 2px 3px 6px white,0 5px 12px #167ca544;vertical-align:middle}
+nav{display:flex;gap:22px}a{color:#176181;text-decoration:none;font-weight:700}nav a{font-size:14px}
+.hero{padding:75px 0 65px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.tag{display:inline-block;padding:8px 13px;border:1px solid white;border-radius:30px;background:#ffffff80;font-size:12px;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:20px 0;color:#104b69}h1 span{color:#168eb1}
+.lead{font-size:18px;line-height:1.65;color:#32677d;max-width:570px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;padding:12px 19px;border:1px solid white;border-radius:30px;background:linear-gradient(#fff,#8ce0e9);box-shadow:inset 0 2px 4px white,0 8px 18px #167ca533}
+.art{height:360px;display:grid;place-items:center;position:relative}.orb{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#ffffffb8 0 30%,#8ce2e7a0 55%,#45b5d355 70%,transparent 71%)}
+.phone{z-index:1;width:220px;height:340px;padding:12px;border-radius:36px;background:linear-gradient(145deg,#fff,#8ddce8,#379ab8);box-shadow:inset 3px 4px 8px white,inset -7px -8px 12px #216e8c88,0 25px 45px #126b8a55;transform:rotate(-5deg)}
+.screen{height:100%;border-radius:27px;padding:18px 13px;background:linear-gradient(#b8eff4,#eafff5 60%,#8ad6be);border:1px solid white}.speaker{width:50px;height:6px;border-radius:8px;background:#4b9db0;margin:0 auto 20px;opacity:.5}
+.mock{padding:13px;margin:10px 0;border-radius:16px;background:#ffffffb8;border:1px solid white;box-shadow:0 5px 12px #348da522;font-size:13px;font-weight:700}.line{height:6px;width:75%;margin-top:8px;border-radius:8px;background:#70bac7;opacity:.55}
+.bubble{position:absolute;border:1px solid white;border-radius:50%;background:linear-gradient(145deg,#ffffffc9,#8ce0e8a0);box-shadow:inset 2px 3px 8px white,0 10px 20px #177da633}
+.b1{width:68px;height:68px;right:4%;top:10%}.b2{width:45px;height:45px;left:2%;bottom:10%}
+section{padding:38px 0}.heading{text-align:center;max-width:650px;margin:0 auto 25px}.heading h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px}.heading p{color:#397187;line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{padding:23px;border:1px solid #ffffffd9;border-radius:24px;background:linear-gradient(145deg,#ffffffb5,#ffffff55);backdrop-filter:blur(15px);box-shadow:0 15px 40px #176e8b20}
+.ico{font-size:26px;margin-bottom:12px}.card h3{margin:0 0 8px}.card p{margin:0;color:#3a6b80;line-height:1.55;font-size:14px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.theme{height:125px;border-radius:20px;border:1px solid white;display:flex;align-items:end;padding:13px;color:white;font-weight:800;text-shadow:0 2px 7px #123b5366;box-shadow:0 10px 25px #176e8b22}
+.aero{background:radial-gradient(circle at 70% 20%,white 0 6%,transparent 7%),linear-gradient(145deg,#8ee9f0,#28a8cb,#70c99c)}.eco{background:linear-gradient(145deg,#c7ef9f,#3baf76,#176e62)}.metro{background:linear-gradient(145deg,#14141d,#28202d);outline:2px solid #ff63c8}.jolly{background:linear-gradient(145deg,#effcff,#b7dff0,#d65b69)}.dorfic{background:linear-gradient(145deg,#ffd18c,#f28a32,#bd4d21)}.y2k{background:linear-gradient(145deg,#fff,#e4f1f5);color:#4d7484;text-shadow:none}.wb{background:linear-gradient(145deg,#fff,#a8adb2,#252a30)}
+footer{text-align:center;padding:35px 0 45px;color:#47788a;font-size:13px}
+@media(max-width:720px){nav{display:none}.hero{grid-template-columns:1fr;padding:48px 0 25px}.art{height:320px}.grid{grid-template-columns:1fr}.themes{grid-template-columns:repeat(2,1fr)}h1{letter-spacing:-2px}.lead{font-size:16px}}
+
+/* Theme switcher */
+.theme-control{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #ffffffc9;border-radius:16px;background:#ffffff75;backdrop-filter:blur(14px);font-size:13px;font-weight:700}
+.theme-control select{max-width:145px;border:0;outline:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+body[data-theme="eco"]{background:linear-gradient(155deg,#c8efa9,#e9f8d8 52%,#63b98a);color:#194c38}
+body[data-theme="eco"] h1{color:#20583e}body[data-theme="eco"] h1 span{color:#299b65}
+body[data-theme="eco"] .card,body[data-theme="eco"] .nav{background:linear-gradient(145deg,#f7fff0bb,#c9edc477)}
+body[data-theme="eco"] a{color:#24764f}
+body[data-theme="metro"]{background:radial-gradient(ellipse at top,#35283d,#111018 70%);color:#f5dced}
+body[data-theme="metro"]:before{background:radial-gradient(ellipse at 15% 20%,#ff63c822,transparent 30%),radial-gradient(ellipse at 85% 30%,#9b69ff22,transparent 25%)}
+body[data-theme="metro"] h1,body[data-theme="metro"] .heading h2{color:#fff}
+body[data-theme="metro"] h1 span{color:#ff75ce}
+body[data-theme="metro"] .lead,body[data-theme="metro"] .heading p,body[data-theme="metro"] .card p,body[data-theme="metro"] footer{color:#d7b8d2}
+body[data-theme="metro"] .card,body[data-theme="metro"] .nav,body[data-theme="metro"] .theme-control{background:#211b2ddd;border-color:#ff75ce88;box-shadow:0 0 18px #ff4fbd22}
+body[data-theme="metro"] a{color:#ff9bdc}
+body[data-theme="metro"] .btn{background:linear-gradient(#49324c,#281d34);color:#fff;border-color:#ff75ce}
+body[data-theme="dorfic"]{background:linear-gradient(155deg,#ffe0a6,#fff1d9 52%,#f6a15c);color:#683817}
+body[data-theme="dorfic"] h1{color:#783d18}body[data-theme="dorfic"] h1 span{color:#e47725}
+body[data-theme="dorfic"] .card,body[data-theme="dorfic"] .nav{background:linear-gradient(145deg,#fff5dfcc,#ffd39a88)}
+body[data-theme="dorfic"] a{color:#a94f1e}
+body[data-theme="y2k"]{background:linear-gradient(145deg,#fff,#edf3f7 65%,#dce7ed);color:#354e5b}
+body[data-theme="y2k"] h1,body[data-theme="y2k"] .heading h2{color:#344d5c}
+body[data-theme="y2k"] h1 span{color:#7b9eae}
+body[data-theme="y2k"] .card,body[data-theme="y2k"] .nav,body[data-theme="y2k"] .theme-control{background:#ffffffdd;border-color:#d6e1e7;box-shadow:0 10px 28px #516d7a18}
+body[data-theme="y2k"] a{color:#557f93}
+body[data-theme="wb"]{background:linear-gradient(145deg,#f8f8f8,#bfc3c7 60%,#777d83);color:#292d31}
+body[data-theme="wb"] h1,body[data-theme="wb"] .heading h2{color:#24282c}
+body[data-theme="wb"] h1 span{color:#6b737a}
+body[data-theme="wb"] .card,body[data-theme="wb"] .nav,body[data-theme="wb"] .theme-control{background:#ffffffb8;border-color:#fff;box-shadow:0 12px 30px #22222218}
+body[data-theme="wb"] a{color:#454d54}
+body[data-theme="jolly"]{background:linear-gradient(155deg,#eafaff,#d8efff 50%,#f4cbd0);color:#36556d}
+body[data-theme="jolly"] h1{color:#315d7b}body[data-theme="jolly"] h1 span{color:#c84e65}
+body[data-theme="jolly"] .card,body[data-theme="jolly"] .nav{background:linear-gradient(145deg,#ffffffd9,#e4f5ff99)}
+body[data-theme="jolly"] a{color:#a33f59}
+@media(max-width:720px){.theme-control{margin-left:auto}.theme-control select{max-width:112px}}
+</style></head><body data-theme="aero">
+<header class="wrap"><div class="nav"><div class="brand"><span class="logo">💧</span>Frutiger Messenger</div><nav><a href="#about">О проекте</a><a href="#features">Возможности</a><a href="#themes">Темы</a></nav><a href="#updates">Новости ↗</a><label class="theme-control">🎨 <span>Тема</span><select id="themeSelect" aria-label="Выбрать тему сайта"><option value="aero">Frutiger Aero</option><option value="eco">Frutiger Eco</option><option value="metro">Frutiger Metro</option><option value="jolly">Frutiger Jolly</option><option value="dorfic">DORFic</option><option value="y2k">Y2K</option><option value="wb">White And Black</option></select></label></div></header>
+<main><div class="wrap hero"><div><div class="tag">✦ FRESH COMMUNICATION</div><h1>Общение в<br><span>новом свете.</span></h1><p class="lead">Frutiger Messenger — независимый проект мессенджера, в котором встречаются свежая эстетика, стеклянный интерфейс и любовь к деталям.</p><div class="buttons"><a class="btn" href="#about">Открыть проект ↓</a><a class="btn" href="#updates">Новости проекта ↗</a></div></div>
+<div class="art"><div class="orb"></div><div class="phone"><div class="screen"><div class="speaker"></div><b>Привет! 🌊</b><div class="mock">Добро пожаловать<div class="line"></div></div><div class="mock">Новые сообщения<div class="line"></div></div><div class="mock">Твои заметки<div class="line"></div></div><div class="mock">Stay fresh. Stay connected.</div></div></div><div class="bubble b1"></div><div class="bubble b2"></div></div></div>
+<section id="about" class="wrap"><div class="heading"><h2>Больше, чем просто интерфейс</h2><p>Мы создаём собственный визуальный мир — с атмосферой Frutiger Aero и индивидуальным характером каждой темы.</p></div><div class="grid"><article class="card"><div class="ico">💎</div><h3>Стеклянный дизайн</h3><p>Полупрозрачные поверхности, мягкие блики, глубина и плавные переходы.</p></article><article class="card"><div class="ico">🌿</div><h3>Разные эстетики</h3><p>Темы с собственным настроением и визуальным оформлением, а не просто сменой цвета.</p></article><article class="card"><div class="ico">🫧</div><h3>Внимание к деталям</h3><p>Анимации, тактильные эффекты и небольшие элементы, оживляющие интерфейс.</p></article></div></section>
+<section id="features" class="wrap"><div class="heading"><h2>Проект развивается</h2><p>Frutiger Messenger постепенно получает новые функции и готовится к следующему этапу.</p></div><div class="grid"><article class="card"><div class="ico">💬</div><h3>Общение</h3><p>Основа проекта — удобный и понятный мессенджер со своим стилем.</p></article><article class="card"><div class="ico">📝</div><h3>Заметки</h3><p>Личное пространство для записей, доступное офлайн.</p></article><article class="card"><div class="ico">🚀</div><h3>Подготовка к онлайну</h3><p>Архитектура проекта готовится к будущему подключению сервера. Онлайн включается отдельно.</p></article></div></section>
+<section id="themes" class="wrap"><div class="heading"><h2>Выбери своё настроение</h2><p>У каждой эстетики — собственная атмосфера.</p></div><div class="themes"><div class="theme aero">Frutiger Aero</div><div class="theme eco">Frutiger Eco</div><div class="theme metro">Frutiger Metro</div><div class="theme jolly">Frutiger Jolly</div><div class="theme dorfic">DORFic</div><div class="theme y2k">Y2K</div><div class="theme wb">White And Black</div></div></section>
+<section id="updates" class="wrap"><div class="card" style="text-align:center;padding:32px"><div class="ico">📡</div><h2>Оставайся на связи</h2><p>Следи за новостями, патчами, скриншотами и ходом разработки в официальном Telegram-канале.</p><a class="btn" href="https://t.me/FrutigerMessengerOnline" target="_blank" rel="noopener">Telegram-канал ↗</a><p style="font-size:12px;color:#638b9b;margin-top:14px">@FrutigerMessengerOnline</p></div></section></main>
+<footer class="wrap">💧 <b>Frutiger Messenger</b> · Stay fresh. Stay connected.</footer>
+<script>
+(function(){
+  var select=document.getElementById('themeSelect');
+  var saved='aero';
+  try{saved=localStorage.getItem('fm-site-theme')||'aero';}catch(e){}
+  if(!select.querySelector('option[value="'+saved+'"]')) saved='aero';
+  function applyTheme(theme){
+    document.body.setAttribute('data-theme',theme);
+    select.value=theme;
+    var colors={aero:'#8eddf0',eco:'#b9e6a1',metro:'#211827',jolly:'#dff4ff',dorfic:'#ffd18c',y2k:'#ffffff',wb:'#d4d7da'};
+    document.querySelector('meta[name="theme-color"]').setAttribute('content',colors[theme]||colors.aero);
+    try{localStorage.setItem('fm-site-theme',theme);}catch(e){}
+  }
+  select.addEventListener('change',function(){applyTheme(this.value);});
+  applyTheme(saved);
+})();
+</script></body></html>
